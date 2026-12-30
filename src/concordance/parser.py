@@ -14,6 +14,8 @@ list a .conllu file in the corpus file and this module is never called.
 import difflib
 from functools import cache
 
+import numpy as np
+
 from .conllu import Sentence, Token
 from .problems import Problem
 from .tei import for_parser
@@ -29,27 +31,62 @@ def recipe(choice="standard"):
     return f"LatinCy {model} {version}, recipe 2"
 
 
-def new_head(token, label):
-    """Stands in for spaCy's own function when it reattaches a word whose
-    dependency crosses others. Both take the nearest word with the right label
-    below the present head. spaCy's version may choose a word that already
-    depends on this one, which leaves the two governing each other, and can
-    then search such a circle for ever. This one passes over those words."""
-    def depends_on_token(word):
-        while word.head.i != word.i:
-            word = word.head
-            if word.i == token.i:
-                return True
-        return False
+def clear_heads(doc):
+    """Forget any governing words assigned before the parser runs. LatinCy
+    splits off -que and provisionally makes it depend on its host (debellator
+    < que). If the parser then finds -que to be the main word of the sentence,
+    spaCy leaves that link standing, so that each word governs the other."""
+    from spacy.attrs import HEAD, SENT_START
 
-    level = [token.head]
-    while level:
-        below = [c for w in level for c in w.children if not c.is_space and c.i != token.i]
-        for c in below:
-            if c.dep_ == label and not depends_on_token(c):
-                return c
-        level = below
-    return token.head
+    if doc.to_array([HEAD]).any():
+        starts = doc.to_array([SENT_START])
+        doc.from_array([HEAD], np.zeros((len(doc), 1), dtype="uint64"))
+        doc.from_array([SENT_START], starts.reshape(-1, 1))  # clearing heads clears these too
+    return doc
+
+
+def free_enclitics(doc):
+    """Make way for LatinCy's rule that -que depends on the word it was split
+    from. If the parser had it the other way round, with that word somewhere
+    below -que, the rule alone would leave them governing each other. So the
+    word (or whatever stands between it and -que) first takes over the place
+    of -que in the sentence, along with anything else that depended on it."""
+    from spacy.attrs import DEP, HEAD
+
+    heads = [i + int(h) for i, h in enumerate(doc.to_array([HEAD]).astype("int64").ravel())]
+    deps = doc.to_array([DEP]).ravel().copy()
+    changed = False
+    for que in range(1, len(doc)):
+        if not doc[que]._.is_enclitic:
+            continue
+        top = que - 1
+        while heads[top] != que and heads[top] != top:
+            top = heads[top]
+        if heads[top] != que:
+            continue
+        above = heads[que]
+        heads = [top if h == que else h for h in heads]
+        heads[top] = top if above == que else above
+        heads[que], deps[top] = que - 1, deps[que]
+        changed = True
+    if changed:
+        offsets = np.array([h - i for i, h in enumerate(heads)], dtype="int64").astype("uint64")
+        doc.from_array([HEAD, DEP], np.column_stack([offsets, deps]))
+    return doc
+
+
+def circular(heads):
+    """Whether any word, by its numbered head (0 for none), governs itself."""
+    sound = {0}
+    for i in range(1, len(heads) + 1):
+        path = []
+        while i not in sound:
+            if i in path:
+                return True
+            path.append(i)
+            i = heads[i - 1]
+        sound.update(path)
+    return False
 
 
 @cache
@@ -57,9 +94,10 @@ def pipeline(choice="standard"):
     import warnings
 
     import spacy
-    from spacy.pipeline._parser_internals import nonproj
+    from spacy.language import Language
 
-    nonproj._find_new_head = new_head
+    Language.component("clear_heads", func=clear_heads)
+    Language.component("free_enclitics", func=free_enclitics)
     # The transformer remarks on the lack of an NVIDIA card; it does not need one.
     warnings.filterwarnings("ignore", message="CUDA is not available")
     model, version = MODELS[choice]
@@ -71,6 +109,9 @@ def pipeline(choice="standard"):
     if nlp.meta["version"] != version:
         raise Problem(f"This program expects {model} {version} but found {nlp.meta['version']}.\n  Run `uv sync"
                       f"{' --extra accurate' if choice == 'accurate' else ''}` to put that right.")
+    nlp.add_pipe("clear_heads", before="parser")
+    if nlp.pipe_names.index("harmonizer") > nlp.pipe_names.index("parser"):
+        nlp.add_pipe("free_enclitics", before="harmonizer")
     return nlp
 
 
@@ -143,6 +184,9 @@ def sentences(doc, printed, places, starts):
                 deprel="root" if t.dep_ == "ROOT" else (t.dep_ or "dep").lower(),
                 text=printed[begin[t.i]:end[t.i]],
                 after=printed[end[t.i]:following.get(t.i, len(printed))], ref=starts[cursor][1]))
+        if circular([r.head for r in rows]):
+            raise Problem("The parser returned a sentence whose words govern each other in a circle:\n  "
+                          + " ".join(r.form for r in rows))
         yield Sentence(rows)
 
 

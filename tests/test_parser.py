@@ -1,44 +1,41 @@
-"""Dependencies that cross must never leave words governing each other."""
-import random
-
 import spacy
-from spacy.pipeline._parser_internals import nonproj
-from spacy.tokens import Doc
+from spacy.tokens import Doc, Token
 
-from concordance.parser import new_head
-
-LABELS = ["conj", "cc", "nsubj", "obj"]
+from concordance.parser import circular, clear_heads, free_enclitics
 
 
-def tree(lo, hi, head, heads):
-    """Heads for a random tree with no crossing lines."""
-    while lo < hi:
-        cut = random.randint(lo + 1, hi)
-        top = random.randrange(lo, cut)
-        heads[top] = top if head is None else head
-        tree(lo, top, top, heads)
-        tree(top + 1, cut, top, heads)
-        if head is None:
-            tree(cut, hi, top, heads)
-            return
-        lo = cut
+def test_provisional_heads_are_cleared_and_sentence_starts_kept():
+    doc = Doc(spacy.blank("la").vocab, words=["hic", "Tydeos", "debellatorque", "cruenti"])
+    with doc.retokenize() as r:  # as LatinCy's enclitic splitter does
+        r.split(doc[2], ["debellator", "que"], heads=[(doc[2], 0), (doc[2], 0)])
+    for i, t in enumerate(doc):
+        t.is_sent_start = i in (0, 2)
+    offsets = lambda: doc.to_array(["HEAD"]).astype("int64").tolist()
+    assert offsets() == [0, 0, 0, -1, 0]
+    clear_heads(doc)
+    assert offsets() == [0] * 5
+    assert [t.is_sent_start for t in doc] == [True, False, True, False, False]
 
 
-def test_reattachment_never_makes_a_circle(monkeypatch):
-    monkeypatch.setattr(nonproj, "_find_new_head", new_head)
-    random.seed(1)
-    vocab, moved = spacy.blank("la").vocab, 0
-    for _ in range(3000):
-        n = random.randint(4, 14)
-        heads = [0] * n
-        tree(0, n, None, heads)
-        deps = ["ROOT" if heads[i] == i else random.choice(LABELS) +
-                (f"||{random.choice(LABELS)}" if random.random() < 0.4 else "") for i in range(n)]
-        doc = nonproj.deprojectivize(Doc(vocab, words=["a"] * n, heads=heads, deps=deps))
-        moved += [t.head.i for t in doc] != heads
-        for t in doc:
-            steps = 0
-            while t.head.i != t.i:
-                t, steps = t.head, steps + 1
-                assert steps <= n
-    assert moved > 1000
+def test_circular():
+    assert not circular([2, 0, 2])
+    assert circular([2, 1, 0])
+    assert circular([1])
+
+
+def test_enclitic_gives_up_its_place():
+    if not Token.has_extension("is_enclitic"):
+        Token.set_extension("is_enclitic", default=False)
+    # Persius 1.48-49, as first parsed: extremum depended on -que
+    doc = Doc(spacy.blank("la").vocab, words=["finem", "extremum", "que", "esse", "recuso"],
+              heads=[1, 2, 4, 2, 4], deps=["nsubj", "xcomp", "xcomp", "cop", "ROOT"])
+    doc[2]._.is_enclitic = True
+    free_enclitics(doc)
+    assert [t.head.i for t in doc] == [1, 4, 1, 1, 4]
+    assert doc[1].dep_ == "xcomp"
+    # and when -que had been taken for the main word
+    doc = Doc(doc.vocab, words=["ferus", "ultor", "que"], heads=[1, 2, 2], deps=["amod", "nsubj", "ROOT"])
+    doc[2]._.is_enclitic = True
+    free_enclitics(doc)
+    assert [(t.head.i, t.dep_) for t in doc][:2] == [(1, "amod"), (1, "ROOT")]
+    assert doc[2].head.i == 1
