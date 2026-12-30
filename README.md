@@ -1,4 +1,4 @@
-# Concordance
+# IndexSyntaxis
 
 Builds a grammatical concordance to any Latin texts you choose: every
 *cum*-clause, ablative absolute, indirect question and so on, sorted into

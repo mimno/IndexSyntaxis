@@ -1,5 +1,5 @@
 [project]
-name = "concordance"
+name = "indexsyntaxis"
 version = "0.1.0"
 description = "Configurable grammatical concordances to Latin texts"
 readme = "README.md"
