@@ -393,8 +393,8 @@ dev = [
 [package.metadata]
 requires-dist = [
     { name = "click", specifier = ">=8.1" },
-    { name = "la-core-web-lg", url = "https://huggingface.co/latincy/la_core_web_lg/resolve/main/la_core_web_lg-3.9.8-py3-none-any.whl" },
-    { name = "la-core-web-trf", marker = "extra == 'accurate'", url = "https://huggingface.co/latincy/la_core_web_trf/resolve/main/la_core_web_trf-3.9.10-py3-none-any.whl" },
+    { name = "la-core-web-lg", specifier = "==0.3.0" },
+    { name = "la-core-web-trf", marker = "extra == 'accurate'", specifier = "==0.3.0" },
     { name = "lxml", specifier = ">=5.2" },
     { name = "pyyaml", specifier = ">=6.0" },
     { name = "spacy", specifier = ">=3.8.11,<3.9" },
@@ -427,45 +427,26 @@ wheels = [
 
 [[package]]
 name = "la-core-web-lg"
-version = "3.9.8"
-source = { url = "https://huggingface.co/latincy/la_core_web_lg/resolve/main/la_core_web_lg-3.9.8-py3-none-any.whl" }
+version = "0.3.0"
+source = { registry = "https://pypi.org/simple" }
 dependencies = [
     { name = "la-latincy-lookups" },
     { name = "latincy-preprocess" },
     { name = "spacy" },
 ]
-wheels = [
-    { url = "https://huggingface.co/latincy/la_core_web_lg/resolve/main/la_core_web_lg-3.9.8-py3-none-any.whl", hash = "sha256:7fecebae18619e271625f585782f003597cfdc83e0441717713cd2f95ebfabc5" },
-]
-
-[package.metadata]
-requires-dist = [
-    { name = "la-latincy-lookups", specifier = ">=1.0.0,<1.1.0" },
-    { name = "latincy-preprocess", specifier = ">=0.2.0,<0.6.0" },
-    { name = "spacy", specifier = ">=3.8.11,<3.9.0" },
-]
+sdist = { url = "https://files.pythonhosted.org/packages/54/4e/5a6281f3a4e09b4490db9bb0eca4c3e7e802369bdfa400035ef7878002e9/la_core_web_lg-0.3.0.tar.gz", hash = "sha256:520adb8b3e61659d75db55d35814c9cdf3eff78637a386943fee77b09303a8bd", size = 4168, upload-time = "2026-12-27T15:40:46.169Z" }
 
 [[package]]
 name = "la-core-web-trf"
-version = "3.9.10"
-source = { url = "https://huggingface.co/latincy/la_core_web_trf/resolve/main/la_core_web_trf-3.9.10-py3-none-any.whl" }
+version = "0.3.0"
+source = { registry = "https://pypi.org/simple" }
 dependencies = [
     { name = "la-latincy-lookups" },
     { name = "latincy-preprocess" },
     { name = "spacy" },
     { name = "spacy-transformers" },
 ]
-wheels = [
-    { url = "https://huggingface.co/latincy/la_core_web_trf/resolve/main/la_core_web_trf-3.9.10-py3-none-any.whl", hash = "sha256:107bb46532b5330e5bda4b73ef79f3ffc99e38ff5e4dae2dc59a6a31f7f40adf" },
-]
-
-[package.metadata]
-requires-dist = [
-    { name = "la-latincy-lookups", specifier = ">=1.0.0,<1.1.0" },
-    { name = "latincy-preprocess", specifier = ">=0.2.0,<0.6.0" },
-    { name = "spacy", specifier = ">=3.8.11,<3.9.0" },
-    { name = "spacy-transformers", specifier = ">=1.3.9,<1.4.0" },
-]
+sdist = { url = "https://files.pythonhosted.org/packages/24/6e/4482851056801b878dd79a18e1124aaee1562c8f2860bcc13660d80e659e/la_core_web_trf-0.3.0.tar.gz", hash = "sha256:82397d1e9c645fd64b90f2a5880519092a88e532a11bef6c75052a0d9cb2dc84", size = 4191, upload-time = "2026-12-27T15:40:46.743Z" }
 
 [[package]]
 name = "la-latincy-lookups"

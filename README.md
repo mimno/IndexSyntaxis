@@ -1,14 +1,22 @@
 # IndexSyntaxis
 
-Builds a grammatical concordance to any Latin texts you choose: every
-*cum*-clause, ablative absolute, indirect question and so on, sorted into
-patterns, compared across works, and cited. The result is a website in a
-folder, which you can open from disk or put on GitHub Pages.
+This package builds a grammatical concordance of a set of Latin texts.
+It uses a parser to build a (possibly noisy) parse tree of every sentence, 
+then matches clauses into patterns: relative clauses, ablative absolutes, etc.
+It then builds a browsable web interface that compares the frequency of 
+different grammatical patterns across authors with links to examples.
 
-You decide **which texts** and **which grammatical categories**. Both are short,
-plain-text files. No programming is needed.
+While the output in this case is automatically generated, this format is
+close to older works of scholarship, such as Gilberto Sastre's 
+*Index syntaxis c. iulii casaris belli gallici*, which does the same for 
+one work of Caesar -- thus the name of the repository.
+
+Both the selection of texts and the grammatical patterns are specified 
+from two simple files that can be edited with any text editor.
 
 ## Start
+
+While not strictly necessary, I really like the `uv` system for running Python.
 
 Install [uv](https://docs.astral.sh/uv/), then in this folder:
 
@@ -41,7 +49,9 @@ Perseus's four editions cover different books.
 
 ## Choosing the parser
 
-LatinCy comes in two strengths. Set `parser:` in the corpus file.
+LatinCy offers two different model types. One is fast, but a little less accurate.
+The other takes more time and memory, but can result in noticeably different output.
+Set `parser:` in the corpus file to select which one to use.
 
 | | `standard` | `accurate` |
 |---|---|---|
@@ -104,4 +114,6 @@ Test it on a sentence of your own before building anything:
 (traditional terms) → `grammar.py` (apply rules) → `analysis.py` → `site.py`.
 
 Texts come from the [Perseus Digital Library](https://github.com/PerseusDL/canonical-latinLit),
-at a fixed commit; `concordance update-catalog` moves to the latest.
+at a fixed commit; `concordance update-catalog` moves to the latest. They are licensed
+[CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/), so a site that quotes them should say so.
+

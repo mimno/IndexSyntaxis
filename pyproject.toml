@@ -6,22 +6,17 @@ readme = "README.md"
 requires-python = ">=3.12,<3.14"
 dependencies = [
     "click>=8.1",
-    "la-core-web-lg",
+    "la-core-web-lg==0.3.0",     # installs model 3.9.8
     "lxml>=5.2",
     "pyyaml>=6.0",
     "spacy>=3.8.11,<3.9",
 ]
 
 [project.optional-dependencies]
-accurate = ["la-core-web-trf"]
+accurate = ["la-core-web-trf==0.3.0"]     # installs model 3.9.10
 
 [project.scripts]
 concordance = "concordance.cli:main"
-
-[tool.uv.sources]
-la-core-web-lg = { url = "https://huggingface.co/latincy/la_core_web_lg/resolve/main/la_core_web_lg-3.9.8-py3-none-any.whl" }
-
-la-core-web-trf = { url = "https://huggingface.co/latincy/la_core_web_trf/resolve/main/la_core_web_trf-3.9.10-py3-none-any.whl" }
 
 [dependency-groups]
 dev = ["pytest>=8"]

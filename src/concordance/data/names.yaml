@@ -67,6 +67,62 @@ authors:
   stoa0276: {name: Pseudo-Tertullian, abbreviation: "[Tert.]"}
 
 works:
+  phi0119.phi001: {abbreviation: Amph.}
+  phi0119.phi002: {abbreviation: Asin.}
+  phi0119.phi003: {abbreviation: Aul.}
+  phi0119.phi004: {abbreviation: Bacch.}
+  phi0119.phi005: {abbreviation: Capt.}
+  phi0119.phi006: {abbreviation: Cas.}
+  phi0119.phi007: {abbreviation: Cist.}
+  phi0119.phi008: {abbreviation: Curc.}
+  phi0119.phi009: {abbreviation: Epid.}
+  phi0119.phi010: {abbreviation: Men.}
+  phi0119.phi011: {abbreviation: Merc.}
+  phi0119.phi012: {abbreviation: Mil.}
+  phi0119.phi013: {abbreviation: Mostell.}
+  phi0119.phi014: {abbreviation: Per.}
+  phi0119.phi015: {abbreviation: Poen.}
+  phi0119.phi016: {abbreviation: Pseud.}
+  phi0119.phi017: {abbreviation: Rud.}
+  phi0119.phi018: {abbreviation: Stich.}
+  phi0119.phi019: {abbreviation: Trin.}
+  phi0119.phi020: {abbreviation: Truc.}
+  phi0134.phi001: {abbreviation: An.}
+  phi0134.phi002: {abbreviation: Haut.}
+  phi0134.phi003: {abbreviation: Eun.}
+  phi0134.phi004: {abbreviation: Phorm.}
+  phi0134.phi005: {abbreviation: Hec.}
+  phi0134.phi006: {abbreviation: Ad.}
+  phi2331.phi001: {title: Hadrianus, abbreviation: Hadr.}
+  phi2331.phi002: {title: Aelius, abbreviation: Ael.}
+  phi2331.phi003: {abbreviation: Ant. Pius}
+  phi2331.phi004: {abbreviation: Marc.}
+  phi2331.phi005: {abbreviation: Verus}
+  phi2331.phi006: {abbreviation: Avid. Cass.}
+  phi2331.phi007: {abbreviation: Comm.}
+  phi2331.phi008: {abbreviation: Pert.}
+  phi2331.phi009: {abbreviation: Did. Iul.}
+  phi2331.phi010: {abbreviation: Sev.}
+  phi2331.phi011: {abbreviation: Pesc. Nig.}
+  phi2331.phi012: {title: Clodius Albinus, abbreviation: Clod.}
+  phi2331.phi013: {abbreviation: Carac.}
+  phi2331.phi014: {abbreviation: Geta}
+  phi2331.phi015: {abbreviation: Opil. Macr.}
+  phi2331.phi016: {abbreviation: Diad.}
+  phi2331.phi017: {abbreviation: Heliogab.}
+  phi2331.phi018: {abbreviation: Alex. Sev.}
+  phi2331.phi019: {abbreviation: Maximin.}
+  phi2331.phi020: {abbreviation: Gord.}
+  phi2331.phi021: {abbreviation: Max. Balb.}
+  phi2331.phi022: {abbreviation: Valer.}
+  phi2331.phi023: {abbreviation: Gall.}
+  phi2331.phi024: {abbreviation: Tyr. Trig.}
+  phi2331.phi025: {abbreviation: Claud.}
+  phi2331.phi026: {abbreviation: Aurel.}
+  phi2331.phi027: {abbreviation: Tac.}
+  phi2331.phi028: {abbreviation: Prob.}
+  phi2331.phi029: {abbreviation: Quadr. Tyr.}
+  phi2331.phi030: {abbreviation: Car.}
   phi0426.phi001: {abbreviation: B. Afr.}
   phi0428.phi001: {abbreviation: B. Alex.}
   phi0430.phi001: {abbreviation: B. Hisp.}

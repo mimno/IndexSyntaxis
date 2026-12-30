@@ -271,6 +271,11 @@ Check the parse of any example before relying on it. <a href="{root}method.html"
             f'<td class="t">{escape("; ".join(x for x in (selection(t), t.edition_note) if x))}</td>'
             f'<td class="t">{f"<a href={chr(34)}{escape(t.link)}{chr(34)}>source</a>" if t.link else ""}</td></tr>'
             for t in self.corpus.texts)
+        credit = """
+<p>Texts from the <a href="https://github.com/PerseusDL/canonical-latinLit">Perseus Digital Library</a>, used under
+<a href="https://creativecommons.org/licenses/by-sa/4.0/">CC BY-SA 4.0</a>. They have been divided into sentences and
+marked up here; the quotations on this site are shared under the same license.</p>""" if any(
+            t.urn.startswith("urn:cts:latinLit") for t in self.corpus.texts) else ""
         spec = as_yaml(self.grammar.spec)
         (self.folder / "grammar.yaml").write_text(spec, encoding="utf-8")
         body = f"""<h1>How this was made</h1>
@@ -279,7 +284,7 @@ No generative AI took part in the analysis.</p>
 <h2>1. The texts</h2>
 <div class="scroll"><table><tr><th>Text</th><th class="t">Identifier</th><th class="t">Notes</th><th class="t">Look</th></tr>{rows}</table></div>
 <p>Left out of the analysis: {escape(", ".join(left_out))}. Where an edition gives both, the corrected, regularised,
-or expanded reading is used. Brackets and daggers are shown but ignored in parsing.</p>
+or expanded reading is used. Brackets and daggers are shown but ignored in parsing.</p>{credit}
 <h2>2. The parse</h2>
 <p>Every word was assigned a dictionary form, a part of speech, its inflection, and a governing word by:
 {escape("; ".join(parsers))}. <a href="https://huggingface.co/latincy">LatinCy</a> (Patrick J. Burns, 2023) is a
