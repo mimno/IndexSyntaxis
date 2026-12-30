@@ -1,0 +1,47 @@
+# Your own grammar. It starts from the standard one and lists only what you
+# want to be different. See docs/writing-categories.md for the full guide.
+
+extends: standard
+
+# Use only some categories, or all but some:
+# keep only: [ablative absolute, participles]
+# leave out: [dative of possession]
+
+# Categories in the standard grammar:
+#   cum clauses
+#   conditionals
+#   purpose and result
+#   causal clauses
+#   temporal clauses
+#   concessive clauses
+#   comparative clauses
+#   indirect questions
+#   relative clauses
+#   connecting relative
+#   accusative and infinitive
+#   complementary infinitive
+#   historic infinitive
+#   ablative absolute
+#   participles
+#   gerund and gerundive
+#   bare ablative
+#   dative of possession
+
+categories:
+
+  # A new category. Try it on a sentence of your own with
+  #   concordance try "Dicitur Homerus caecus fuisse." --grammar satire-grammar.yaml
+  nominative and infinitive:
+    title: Nominative and infinitive
+    about: A passive verb of saying or thinking with an infinitive (dicitur esse).
+    find:
+      clause mood: infinitive
+      depends on: {voice: passive, verb class: [saying, thinking and knowing, perceiving], call: main}
+    pattern: "{main.lemma} + {clause tense} infinitive"
+    tally:
+      Infinitives: "{lemma}"
+
+  # To change a standard category, give its name and only the settings to
+  # replace. This one divides cum-clauses by mood alone:
+  # cum clauses:
+  #   pattern: "cum + {clause mood}"

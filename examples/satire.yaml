@@ -1,0 +1,30 @@
+# A corpus for `concordance build`. Lines starting with # are only comments.
+
+title: A Grammatical Concordance to Persius and Horace
+# subtitle: A sentence for the front page.
+
+texts:
+  - Persius
+  - Horace, Satires
+
+# Other ways to list a text:
+#   - Tacitus                          everything by an author
+#   - Vergil, Aeneid                   one work
+#   - author: Livy                     part of a work
+#     work: Ab Urbe Condita
+#     only: 1-5, 21
+#   - author: Sallust                  a particular edition (see `concordance works Sallust`)
+#     work: Catiline
+#     edition: perseus-lat4
+#   - url: https://github.com/...      any TEI file on GitHub
+#     author: Persius
+#     title: Saturae
+#   - file: my-text.txt                a file of your own (.xml, .txt, or a .conllu treebank)
+#     author: Anonymous
+#     title: Carmen
+#     verse: yes
+
+grammar: satire-grammar.yaml
+compare by: work         # or author
+rare below: 5            # patterns with fewer examples go at the foot of the page
+examples per page: 200

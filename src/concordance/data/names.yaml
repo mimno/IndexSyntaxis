@@ -1,0 +1,201 @@
+# Familiar names, alternative spellings, abbreviations, and preferred editions
+# for texts in the Perseus repository. Edit freely: this file only affects how
+# texts are found and cited, never how they are analysed. Anything missing here
+# falls back to Perseus's own metadata.
+#
+# An abbreviation of "" for a work means the author's abbreviation is enough
+# (Lucr. 1.1, not Lucr. De Rerum Natura 1.1).
+
+authors:
+  phi0119: {name: Plautus, abbreviation: Plaut.}
+  phi0134: {name: Terence, abbreviation: Ter., also: [Terentius]}
+  phi0426: {name: Pseudo-Caesar (African War), abbreviation: "[Caes.]"}
+  phi0428: {name: Pseudo-Caesar (Alexandrian War), abbreviation: "[Caes.]"}
+  phi0430: {name: Pseudo-Caesar (Spanish War), abbreviation: "[Caes.]"}
+  phi0448: {name: Caesar, abbreviation: Caes.}
+  phi0472: {name: Catullus, abbreviation: Catull.}
+  phi0474: {name: Cicero, abbreviation: Cic., also: [Tully]}
+  phi0478: {name: Quintus Cicero, abbreviation: Q. Cic.}
+  phi0550: {name: Lucretius, abbreviation: Lucr.}
+  phi0588: {name: Nepos, abbreviation: Nep.}
+  phi0620: {name: Propertius, abbreviation: Prop.}
+  phi0631: {name: Sallust, abbreviation: Sall., also: [Sallustius]}
+  phi0660: {name: Tibullus, abbreviation: Tib.}
+  phi0690: {name: Vergil, abbreviation: Verg., also: [Virgil, Vergilius]}
+  phi0692: {name: Appendix Vergiliana, abbreviation: App. Verg.}
+  phi0836: {name: Celsus, abbreviation: Celsus}
+  phi0845: {name: Columella, abbreviation: Columella}
+  phi0860: {name: Curtius Rufus, abbreviation: Curt., also: [Quintus Curtius, Curtius]}
+  phi0893: {name: Horace, abbreviation: Hor., also: [Horatius]}
+  phi0914: {name: Livy, abbreviation: Livy, also: [Livius]}
+  phi0917: {name: Lucan, abbreviation: Luc., also: [Lucanus]}
+  phi0959: {name: Ovid, abbreviation: Ov., also: [Ovidius]}
+  phi0969: {name: Persius, abbreviation: Pers.}
+  phi0972: {name: Petronius, abbreviation: Petron.}
+  phi0975: {name: Phaedrus, abbreviation: Phaedr.}
+  phi0978: {name: Pliny the Elder, abbreviation: Plin.}
+  phi1002: {name: Quintilian, abbreviation: Quint., also: [Quintilianus]}
+  phi1014: {name: Seneca the Elder, abbreviation: Sen.}
+  phi1017: {name: Seneca, abbreviation: Sen., also: [Seneca the Younger]}
+  phi1020: {name: Statius, abbreviation: Stat.}
+  phi1035: {name: Valerius Flaccus, abbreviation: Val. Fl.}
+  phi1038: {name: Valerius Maximus, abbreviation: Val. Max.}
+  phi1056: {name: Vitruvius, abbreviation: Vitr.}
+  phi1212: {name: Apuleius, abbreviation: Apul.}
+  phi1242: {name: Florus, abbreviation: Flor.}
+  phi1254: {name: Gellius, abbreviation: Gell., also: [Aulus Gellius]}
+  phi1276: {name: Juvenal, abbreviation: Juv., also: [Iuvenalis]}
+  phi1294: {name: Martial, abbreviation: Mart., also: [Martialis]}
+  phi1318: {name: Pliny the Younger, abbreviation: Plin.}
+  phi1345: {name: Silius Italicus, abbreviation: Sil.}
+  phi1348: {name: Suetonius, abbreviation: Suet.}
+  phi1351: {name: Tacitus, abbreviation: Tac.}
+  phi2003: {name: Apicius, abbreviation: Apicius}
+  phi2331: {name: Historia Augusta, abbreviation: SHA, also: [Scriptores Historiae Augustae]}
+  stoa0023: {name: Ammianus Marcellinus, abbreviation: Amm. Marc., also: [Ammianus]}
+  stoa0040: {name: Augustine, abbreviation: August., also: [Augustinus]}
+  stoa0045: {name: Ausonius, abbreviation: Auson.}
+  stoa0058: {name: Boethius, abbreviation: Boethius}
+  stoa0079: {name: Cato, abbreviation: Cato, also: [Cato the Elder]}
+  stoa0089: {name: Claudian, abbreviation: Claud.}
+  stoa0162: {name: Jerome, abbreviation: Jer., also: [Hieronymus]}
+  stoa0203: {name: Minucius Felix, abbreviation: Min. Fel.}
+  stoa0238: {name: Prudentius, abbreviation: Prudent.}
+  stoa0255: {name: Seneca (Dialogues), abbreviation: Sen., also: [Seneca the Younger Dialogues]}
+  stoa0261: {name: Sidonius Apollinaris, abbreviation: Sid. Apoll., also: [Sidonius]}
+  stoa0275: {name: Tertullian, abbreviation: Tert.}
+  stoa0276: {name: Pseudo-Tertullian, abbreviation: "[Tert.]"}
+
+works:
+  phi0426.phi001: {abbreviation: B. Afr.}
+  phi0428.phi001: {abbreviation: B. Alex.}
+  phi0430.phi001: {abbreviation: B. Hisp.}
+  phi0448.phi001: {abbreviation: B Gall., also: [Bellum Gallicum]}
+  phi0448.phi002: {abbreviation: B Civ., also: [Bellum Civile]}
+  phi0472.phi001: {abbreviation: ""}
+  phi0474.phi005: {abbreviation: Verr.}
+  phi0474.phi010: {abbreviation: Clu.}
+  phi0474.phi013: {abbreviation: Cat., also: [Catilinarians]}
+  phi0474.phi014: {abbreviation: Mur.}
+  phi0474.phi016: {abbreviation: Arch.}
+  phi0474.phi022: {abbreviation: Sest.}
+  phi0474.phi023: {title: In Vatinium, abbreviation: Vat.}
+  phi0474.phi024: {abbreviation: Cael.}
+  phi0474.phi027: {abbreviation: Pis.}
+  phi0474.phi031: {abbreviation: Mil.}
+  phi0474.phi035: {abbreviation: Phil., also: [Philippics]}
+  phi0474.phi036: {abbreviation: Inv. rhet.}
+  phi0474.phi037: {title: De Oratore, abbreviation: De or.}
+  phi0474.phi039: {abbreviation: Brut.}
+  phi0474.phi040: {abbreviation: Orat.}
+  phi0474.phi043: {abbreviation: Rep.}
+  phi0474.phi048: {title: De Finibus, abbreviation: Fin.}
+  phi0474.phi049: {abbreviation: Tusc.}
+  phi0474.phi050: {abbreviation: Nat. D.}
+  phi0474.phi051: {abbreviation: Sen., also: [Cato Maior]}
+  phi0474.phi052: {abbreviation: Amic.}
+  phi0474.phi053: {abbreviation: Div.}
+  phi0474.phi055: {abbreviation: Off.}
+  phi0474.phi056: {title: Epistulae ad Familiares, abbreviation: Fam.}
+  phi0474.phi057: {title: Epistulae ad Atticum, abbreviation: Att.}
+  phi0474.phi058: {title: Epistulae ad Quintum Fratrem, abbreviation: Q Fr.}
+  phi0474.phi059: {title: Epistulae ad Brutum, abbreviation: Ad Brut.}
+  phi0550.phi001: {abbreviation: ""}
+  phi0620.phi001: {abbreviation: ""}
+  phi0631.phi001:
+    abbreviation: Cat.
+    title: Bellum Catilinae
+    also: [Catiline]
+    edition: perseus-lat3
+    edition_note: Ahlberg's Teubner; Perseus has no bibliographic record for perseus-lat4
+  phi0631.phi002:
+    abbreviation: Iug.
+    title: Bellum Iugurthinum
+    also: [Jugurtha, Jugurthine War]
+    edition: perseus-lat3
+    edition_note: Ahlberg's Teubner; Perseus has no bibliographic record for perseus-lat4
+  phi0631.phi003: {abbreviation: Hist.}
+  phi0660.phi001: {abbreviation: ""}
+  phi0690.phi001: {abbreviation: Ecl., also: [Eclogae, Bucolics]}
+  phi0690.phi002: {abbreviation: G., also: [Georgica]}
+  phi0690.phi003: {abbreviation: Aen., also: [Aeneis]}
+  phi0836.phi002: {abbreviation: ""}
+  phi0845.phi002: {abbreviation: Rust.}
+  phi0860.phi001: {title: Historiae Alexandri Magni, abbreviation: ""}
+  phi0893.phi001: {abbreviation: Carm.}
+  phi0893.phi002: {abbreviation: Carm. saec.}
+  phi0893.phi003: {abbreviation: Epod., also: [Epodes]}
+  phi0893.phi004: {abbreviation: Sat.}
+  phi0893.phi005: {abbreviation: Epist., also: [Epistles]}
+  phi0893.phi006: {abbreviation: Ars P.}
+  phi0914.phi001:
+    title: Ab Urbe Condita
+    abbreviation: ""
+    edition: perseus-lat2
+    edition_note: >-
+      Weissenborn-Mueller's Teubner, the only one of the four with every
+      surviving book; its periochae and fragments are left out
+    only: 1-10, 21-45
+  phi0917.phi001: {title: Bellum Civile, abbreviation: "", also: [Pharsalia]}
+  phi0959.phi001: {abbreviation: Am.}
+  phi0959.phi002: {title: Heroides, abbreviation: Her.}
+  phi0959.phi003: {abbreviation: Medic.}
+  phi0959.phi004: {abbreviation: Ars am., also: [Art of Love]}
+  phi0959.phi005: {abbreviation: Rem. am.}
+  phi0959.phi006: {abbreviation: Met.}
+  phi0959.phi007: {abbreviation: Fast.}
+  phi0959.phi008: {abbreviation: Tr.}
+  phi0959.phi009: {abbreviation: Pont.}
+  phi0959.phi010: {abbreviation: Ib.}
+  phi0969.phi001: {abbreviation: ""}
+  phi0972.phi001: {abbreviation: Sat.}
+  phi0975.phi001: {abbreviation: ""}
+  phi0978.phi001: {abbreviation: HN, also: [Natural History]}
+  phi1002.phi001: {abbreviation: Inst.}
+  phi1014.phi001: {abbreviation: Controv.}
+  phi1014.phi003: {abbreviation: Suas.}
+  phi1017.phi001: {abbreviation: Her. F.}
+  phi1017.phi002: {title: Troades, abbreviation: Tro.}
+  phi1017.phi003: {abbreviation: Phoen.}
+  phi1017.phi004: {abbreviation: Med.}
+  phi1017.phi005: {abbreviation: Phaed.}
+  phi1017.phi006: {abbreviation: Oed.}
+  phi1017.phi007: {abbreviation: Ag.}
+  phi1017.phi008: {abbreviation: Thy.}
+  phi1017.phi009: {abbreviation: Her. O.}
+  phi1017.phi011: {abbreviation: Apocol.}
+  phi1017.phi013: {abbreviation: Ben.}
+  phi1017.phi014: {abbreviation: Clem.}
+  phi1017.phi015: {abbreviation: Ep.}
+  phi1020.phi001: {title: Thebaid, abbreviation: Theb.}
+  phi1020.phi002: {abbreviation: Silv.}
+  phi1020.phi003: {title: Achilleid, abbreviation: Achil.}
+  phi1035.phi001: {abbreviation: ""}
+  phi1038.phi001: {abbreviation: ""}
+  phi1056.phi001: {title: De Architectura, abbreviation: De arch.}
+  phi1212.phi001: {abbreviation: Apol.}
+  phi1212.phi002: {abbreviation: Met., also: [Golden Ass]}
+  phi1212.phi003: {abbreviation: Flor.}
+  phi1254.phi001: {abbreviation: NA}
+  phi1276.phi001: {abbreviation: ""}
+  phi1294.phi002: {abbreviation: ""}
+  phi1318.phi001: {abbreviation: Ep.}
+  phi1345.phi001: {abbreviation: Pun.}
+  phi1348.abo011: {abbreviation: Iul.}
+  phi1348.abo012: {abbreviation: Aug.}
+  phi1348.abo013: {abbreviation: Tib.}
+  phi1348.abo014: {abbreviation: Calig.}
+  phi1348.abo015: {abbreviation: Claud.}
+  phi1348.abo019: {abbreviation: Vit.}
+  phi1348.abo020: {abbreviation: Vesp.}
+  phi1348.abo021: {abbreviation: Tit.}
+  phi1348.abo022: {abbreviation: Dom.}
+  phi1351.phi001: {abbreviation: Agr.}
+  phi1351.phi002: {abbreviation: Germ.}
+  phi1351.phi003: {abbreviation: Dial.}
+  phi1351.phi004: {abbreviation: Hist.}
+  phi1351.phi005: {abbreviation: Ann.}
+  stoa0023.stoa001: {abbreviation: ""}
+  stoa0058.stoa001: {abbreviation: Consol.}
+  stoa0079.stoa001: {abbreviation: Agr.}
+  stoa0275.stoa009: {abbreviation: Apol.}

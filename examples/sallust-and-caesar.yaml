@@ -1,0 +1,9 @@
+title: A Grammatical Concordance to Sallust and Caesar
+
+texts:
+  - Sallust, Catiline
+  - Sallust, Jugurtha
+  - Caesar, Gallic War
+
+grammar: standard
+compare by: work
