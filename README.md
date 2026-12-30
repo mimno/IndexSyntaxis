@@ -8,7 +8,7 @@ different grammatical patterns across authors with links to examples.
 
 While the output in this case is automatically generated, this format is
 close to older works of scholarship, such as Gilberto Sastre's 
-*Index syntaxis c. iulii casaris belli gallici*, which does the same for 
+*Index syntaxis c. iulii caesaris belli gallici*, which does the same for 
 one work of Caesar -- thus the name of the repository.
 
 Both the selection of texts and the grammatical patterns are specified 
