@@ -26,7 +26,30 @@ MODELS = {  # the choices for `parser:` in a corpus file
 
 def recipe(choice="standard"):
     model, version = MODELS[choice]
-    return f"LatinCy {model} {version}, recipe 1"
+    return f"LatinCy {model} {version}, recipe 2"
+
+
+def new_head(token, label):
+    """Stands in for spaCy's own function when it reattaches a word whose
+    dependency crosses others. Both take the nearest word with the right label
+    below the present head. spaCy's version may choose a word that already
+    depends on this one, which leaves the two governing each other, and can
+    then search such a circle for ever. This one passes over those words."""
+    def depends_on_token(word):
+        while word.head.i != word.i:
+            word = word.head
+            if word.i == token.i:
+                return True
+        return False
+
+    level = [token.head]
+    while level:
+        below = [c for w in level for c in w.children if not c.is_space and c.i != token.i]
+        for c in below:
+            if c.dep_ == label and not depends_on_token(c):
+                return c
+        level = below
+    return token.head
 
 
 @cache
@@ -34,7 +57,9 @@ def pipeline(choice="standard"):
     import warnings
 
     import spacy
+    from spacy.pipeline._parser_internals import nonproj
 
+    nonproj._find_new_head = new_head
     # The transformer remarks on the lack of an NVIDIA card; it does not need one.
     warnings.filterwarnings("ignore", message="CUDA is not available")
     model, version = MODELS[choice]
