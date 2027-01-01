@@ -14,6 +14,12 @@ one work of Caesar -- thus the name of the repository.
 Both the selection of texts and the grammatical patterns are specified 
 from two simple files that can be edited with any text editor.
 
+## Sample sites
+
+- [The Roman historians](https://mimno.github.io/LatinHistorians/)
+- [The Roman poets](https://mimno.github.io/LatinPoets/)
+- [Roman comedy](https://mimno.github.io/LatinComedy/)
+
 ## Start
 
 While not strictly necessary, I really like the `uv` system for running Python.
@@ -60,7 +66,7 @@ Set `parser:` in the corpus file to select which one to use.
 | Right inflection* | 91% | 94% |
 | Time per 100,000 words | under 30 seconds | one to two minutes |
 | Extra disk space | none | about 2.5 GB |
-| Memory while parsing | modest | up to about 6 GB |
+| Memory while parsing | modest | 4 to 8 GB for most texts; 19 GB for long epics |
 
 *LatinCy's published test scores. Install the second with `uv sync --extra accurate`,
 and run it with `uv run --extra accurate concordance build ...`. Counts from the two
